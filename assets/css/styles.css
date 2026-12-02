@@ -137,8 +137,8 @@ main > .container {
   color: #d4d4d8;
 }
 
-/* Disclaimer alert */
-.output-sticky > [role="alert"] {
+/* Disclaimer note */
+.output-sticky > [role="note"] {
   margin-top: 0.75rem;
   font-size: 0.85rem;
 }

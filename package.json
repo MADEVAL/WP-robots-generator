@@ -1,0 +1,17 @@
+{
+  "name": "wordpress-robots-txt-generator",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Client-side robots.txt generator for WordPress",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22.8.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"assets/js/*.js\" --test-coverage-exclude=\"tests/**\" --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

@@ -1,6 +1,6 @@
 # robots.txt Generator for WordPress
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 [![Web App](https://img.shields.io/badge/app-robots%20generator-blue.svg)](https://robots.globus.studio)
 
 > Smart, free, client-side robots.txt generator built specifically for WordPress sites. No backend, no tracking, no signup - just open and go.
@@ -50,10 +50,11 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 | Layer | Tech |
 |-------|------|
 | UI framework | [oat.css](https://github.com/knadh/oat) 0.5.1 (classless + utilities) |
-| JS | Vanilla - zero dependencies, single IIFE |
+| JS | Vanilla - zero runtime dependencies; pure `core.js` + DOM `app.js` |
 | CSS | Custom properties on top of oat, `color-scheme` + `light-dark()` for theming |
 | Build | None - static HTML, works from `file://` or any HTTP server |
-| Security | SRI hashes on CDN resources, CSP meta tag |
+| Tests | Node.js test runner + jsdom (dev-only), 100% JS coverage |
+| Security | SRI hashes on CDN resources, CSP meta tag, HTML escaping in preview |
 
 ## Project Structure
 
@@ -63,7 +64,13 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 │   ├── css/
 │   │   └── styles.css      # Custom styles, syntax highlight, animations
 │   └── js/
-│       └── app.js          # All logic: i18n, generation, theme, events
+│       ├── core.js         # Pure generation/validation logic (no DOM)
+│       └── app.js          # UI: i18n, state, events, clipboard, download
+├── tests/
+│   ├── core.test.js        # Unit tests for pure logic
+│   ├── app.test.js         # DOM integration tests (jsdom)
+│   └── helpers.js          # Test environment + fake timers
+├── package.json            # Dev dependencies and test scripts
 └── README.md
 ```
 
@@ -88,13 +95,25 @@ The generator runs **entirely in the browser**. No data is sent anywhere. Form s
 
 All levels always allow `/wp-admin/admin-ajax.php` (required for many themes/plugins).
 
+## Testing
+
+The generator itself has no runtime dependencies. Tests use Node.js and jsdom only as development dependencies.
+
+```bash
+npm install
+npm test              # run all tests
+npm run test:coverage # enforce 100% line/branch/function coverage
+```
+
+Coverage is measured for `assets/js/core.js` and `assets/js/app.js`; the test suite covers generation rules, validation, i18n, theme handling, clipboard/download fallbacks, storage failures and browser bootstrap.
+
 ## Contributing
 
-Issues and pull requests are welcome. If you want to add a plugin preset, edit the `buildRules()` function in `app.js` and add the plugin checkbox to `index.html`.
+Issues and pull requests are welcome. If you want to add a plugin preset, add the rule to `PLUGIN_RULES` in `core.js`, add the plugin value to the `PLUGINS` list, and add a checkbox to `index.html`.
 
 ## License
 
-MIT
+GNU General Public License v3.0 - see [LICENSE](LICENSE).
 
 ---
 

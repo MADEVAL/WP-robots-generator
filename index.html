@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
@@ -10,16 +10,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Генератор robots.txt для WordPress - GLOBUS.studio" />
   <meta property="og:description" content="Умный генератор robots.txt для WordPress с поддержкой Yandex, Google, Bing. Выбор уровня защиты, сайтмапа и плагинов." />
-  <meta property="og:url" content="" id="ogUrl" />
+  <meta property="og:url" content="https://robots.globus.studio/" id="ogUrl" />
   <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 630%27%3E%3Crect width=%271200%27 height=%27630%27 rx=%270%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%27120%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27800%27%3Erobots.txt%3C/text%3E%3C/svg%3E" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Генератор robots.txt для WordPress" />
   <meta name="twitter:description" content="Соберите robots.txt под ваш сайт на WordPress за минуты." />
   <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 630%27%3E%3Crect width=%271200%27 height=%27630%27 rx=%270%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%27120%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27800%27%3Erobots.txt%3C/text%3E%3C/svg%3E" />
-  <link rel="canonical" href="" id="canonicalLink" />
-  <link rel="alternate" href="" hreflang="ru" id="altRu" />
-  <link rel="alternate" href="" hreflang="en" id="altEn" />
-  <link rel="alternate" href="" hreflang="x-default" id="altDefault" />
+  <link rel="canonical" href="https://robots.globus.studio/" id="canonicalLink" />
+  <link rel="alternate" href="https://robots.globus.studio/?lang=ru" hreflang="ru" id="altRu" />
+  <link rel="alternate" href="https://robots.globus.studio/?lang=en" hreflang="en" id="altEn" />
+  <link rel="alternate" href="https://robots.globus.studio/?lang=en" hreflang="x-default" id="altDefault" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 128 128%27%3E%3Crect width=%27128%27 height=%27128%27 rx=%2724%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%25%27 y=%2758%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2764%27 fill=%27white%27%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link rel="stylesheet" href="https://unpkg.com/@knadh/oat@0.5.1/oat.min.css" integrity="sha384-/2gqIGK3JlQP5kYvrKfvmGCBI4UFFB4GS09MVDXXsl1uNCXKCo5V+AvHsqt35BXy" crossorigin="anonymous" />
@@ -34,11 +34,11 @@
       <span><strong>robots</strong>.txt</span>
     </div>
     <nav class="header-nav">
-      <menu class="buttons" id="langSwitch" role="group" aria-label="Переключение языка">
-        <li><button id="langRu" class="small" aria-pressed="true">RU</button></li>
-        <li><button id="langEn" class="small outline" aria-pressed="false">EN</button></li>
+      <menu class="buttons" id="langSwitch" role="group" aria-label="Переключение языка" data-i18n-aria="langSwitch">
+        <li><button type="button" id="langRu" class="small" aria-pressed="true">RU</button></li>
+        <li><button type="button" id="langEn" class="small outline" aria-pressed="false">EN</button></li>
       </menu>
-      <button id="themeToggle" class="small outline" aria-label="Переключить тему" data-i18n-aria="themeToggle">&#9790;</button>
+      <button type="button" id="themeToggle" class="small outline" aria-label="Переключить тему" data-i18n-aria="themeToggle">&#9790;</button>
     </nav>
   </header>
   <section class="hero">
@@ -60,8 +60,8 @@
             <form id="generatorForm" novalidate>
               <label data-field>
                 <span data-i18n="labelSiteUrl">Адрес сайта (https://example.com)</span>
-                <input id="siteUrl" name="siteUrl" type="url" inputmode="url" placeholder="https://example.com" required />
-                <small data-hint data-i18n="hintSiteUrl">Введите HTTPS-адрес, нужен для Host/Yandex и Sitemap</small>
+                <input id="siteUrl" name="siteUrl" type="url" inputmode="url" placeholder="https://example.com" required aria-describedby="siteUrlHint" />
+                <small data-hint data-i18n="hintSiteUrl" id="siteUrlHint">Введите HTTPS-адрес, нужен для Host/Yandex и Sitemap</small>
               </label>
               <fieldset class="hstack" id="engines">
                 <legend data-i18n="labelEngines">Целевые поисковые системы</legend>
@@ -94,8 +94,8 @@
                 <span data-i18n="labelSitemap">Добавить Sitemap</span>
               </label>
               <div data-field>
-                <input id="sitemapUrl" type="url" inputmode="url" placeholder="https://example.com/sitemap.xml" aria-label="Sitemap URL" />
-                <small data-hint data-i18n="hintSitemap">Если используете Yoast/RankMath - обычно sitemap_index.xml</small>
+                <input id="sitemapUrl" type="url" inputmode="url" placeholder="https://example.com/sitemap.xml" aria-label="Sitemap URL" aria-describedby="sitemapHint" data-i18n-aria="labelSitemapUrl" />
+                <small data-hint data-i18n="hintSitemap" id="sitemapHint">Если используете Yoast/RankMath - обычно sitemap_index.xml</small>
               </div>
               <details>
                 <summary data-i18n="labelAdvanced">Дополнительно</summary>
@@ -118,7 +118,7 @@
                 <small data-hint data-i18n="hintAiBlock" id="hintAiBlockText">GPTBot, ClaudeBot, CCBot и другие AI-боты</small>
               </details>
               <menu class="buttons" style="margin-top:1.25rem">
-                <li><button type="button" id="btnGenerate" data-i18n="btnGenerate">Сгенерировать</button></li>
+                <li><button type="submit" id="btnGenerate" data-i18n="btnGenerate">Сгенерировать</button></li>
                 <li><button type="button" id="btnReset" class="outline" data-i18n="btnReset">Сброс</button></li>
               </menu>
             </form>
@@ -139,7 +139,7 @@
               </div>
               <small class="line-count" id="lineCount"></small>
             </article>
-            <div role="alert" data-i18n="disclaimer">Важно: чрезмерные ограничения могут ухудшить индексацию. Проверяйте правила в Google Search Console и Яндекс.Вебмастер.</div>
+            <div role="note" data-i18n="disclaimer">Важно: чрезмерные ограничения могут ухудшить индексацию. Проверяйте правила в Google Search Console и Яндекс.Вебмастер.</div>
           </div>
         </div>
       </div>
@@ -197,6 +197,7 @@
     </p>
     <small id="buildInfo"></small>
   </footer>
+  <script src="./assets/js/core.js"></script>
   <script src="./assets/js/app.js"></script>
   <noscript>
     <p style="text-align:center;padding:2em">Для работы генератора необходим JavaScript. Пожалуйста, включите его в настройках браузера.</p>
