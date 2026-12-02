@@ -8,6 +8,7 @@
     "node": ">=22.8.0"
   },
   "scripts": {
+    "build:fonts": "node scripts/build-fonts.js",
     "test": "node --test",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"assets/js/*.js\" --test-coverage-exclude=\"tests/**\" --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100"
   },

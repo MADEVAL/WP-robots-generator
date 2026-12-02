@@ -36,7 +36,7 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 - Flash animation on output update
 - Line counter
 - Form state persisted in `localStorage`
-- Custom GLOBUS design system with self-hosted Manrope / Montserrat
+- Custom GLOBUS design system with embedded Manrope / Montserrat
 - Light / Dark theme toggle
 
 **i18n & SEO**
@@ -53,7 +53,7 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 | Design system | Custom GLOBUS.studio tokens: navy `#182735`, accent `#EA4335`, 20px cards |
 | JS | Vanilla - zero runtime dependencies; pure `core.js` + DOM `app.js` |
 | CSS | Hand-written responsive CSS, custom properties, light/dark themes |
-| Fonts | Manrope + Montserrat, self-hosted subsets (SIL OFL) |
+| Fonts | Manrope + Montserrat, embedded as data URIs (SIL OFL), `file://`-compatible |
 | Build | None - static HTML, works from `file://` or any HTTP server |
 | Tests | Node.js test runner + jsdom (dev-only), 100% JS coverage |
 | Security | Strict CSP, no third-party runtime requests, HTML escaping in preview |
@@ -64,14 +64,17 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 ├── index.html              # Single-page app
 ├── assets/
 │   ├── css/
+│   │   ├── fonts.css       # Generated @font-face data URIs (file:// safe)
 │   │   └── styles.css      # Design tokens, layout, components, themes
-│   ├── fonts/              # Self-hosted Manrope / Montserrat subsets
+│   ├── fonts/              # Manrope / Montserrat sources + OFL licenses
 │   ├── img/
 │   │   └── og.png          # 1200×630 social preview
 │   └── js/
 │       ├── build.js        # Build timestamp
 │       ├── core.js         # Pure generation/validation logic (no DOM)
 │       └── app.js          # UI: i18n, state, events, clipboard, download
+├── scripts/
+│   └── build-fonts.js      # Regenerates fonts.css from assets/fonts
 ├── tests/
 │   ├── core.test.js        # Unit tests for pure logic
 │   ├── app.test.js         # DOM integration tests (jsdom)
@@ -112,6 +115,14 @@ npm run test:coverage # enforce 100% line/branch/function coverage
 ```
 
 Coverage is measured for `assets/js/core.js` and `assets/js/app.js`; the test suite covers generation rules, validation, i18n, theme handling, clipboard/download fallbacks, storage failures and browser bootstrap.
+
+## Fonts
+
+Chrome blocks font files loaded from `file://` because their origin is `null`. To keep the app fully functional when opened directly, Manrope and Montserrat are embedded in `assets/css/fonts.css` as data URIs. The source subsets and OFL licenses live in `assets/fonts/`. Regenerate the embedded CSS after changing a font file:
+
+```bash
+npm run build:fonts
+```
 
 ## Contributing
 
