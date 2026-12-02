@@ -2,163 +2,293 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob:; connect-src 'self'; font-src 'self' https://unpkg.com" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#182735" />
   <title>Генератор robots.txt для WordPress - онлайн инструмент | GLOBUS.studio</title>
   <meta name="description" content="Быстрый умный генератор robots.txt для WordPress. Выберите поисковые системы, уровень безопасности, сайтмап и плагины. Копируйте или скачивайте готовый файл." />
   <meta name="keywords" content="robots.txt, WordPress, генератор, SEO, sitemap, Yandex, Googlebot" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GLOBUS.studio" />
   <meta property="og:title" content="Генератор robots.txt для WordPress - GLOBUS.studio" />
   <meta property="og:description" content="Умный генератор robots.txt для WordPress с поддержкой Yandex, Google, Bing. Выбор уровня защиты, сайтмапа и плагинов." />
   <meta property="og:url" content="https://robots.globus.studio/" id="ogUrl" />
-  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 630%27%3E%3Crect width=%271200%27 height=%27630%27 rx=%270%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%27120%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27800%27%3Erobots.txt%3C/text%3E%3C/svg%3E" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://robots.globus.studio/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Генератор robots.txt для WordPress от GLOBUS.studio" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Генератор robots.txt для WordPress" />
   <meta name="twitter:description" content="Соберите robots.txt под ваш сайт на WordPress за минуты." />
-  <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 630%27%3E%3Crect width=%271200%27 height=%27630%27 rx=%270%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%27120%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27800%27%3Erobots.txt%3C/text%3E%3C/svg%3E" />
+  <meta name="twitter:image" content="https://robots.globus.studio/assets/img/og.png" />
   <link rel="canonical" href="https://robots.globus.studio/" id="canonicalLink" />
   <link rel="alternate" href="https://robots.globus.studio/?lang=ru" hreflang="ru" id="altRu" />
   <link rel="alternate" href="https://robots.globus.studio/?lang=en" hreflang="en" id="altEn" />
   <link rel="alternate" href="https://robots.globus.studio/?lang=en" hreflang="x-default" id="altDefault" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 128 128%27%3E%3Crect width=%27128%27 height=%27128%27 rx=%2724%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%25%27 y=%2758%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2764%27 fill=%27white%27%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://unpkg.com" crossorigin />
-  <link rel="stylesheet" href="https://unpkg.com/@knadh/oat@0.5.1/oat.min.css" integrity="sha384-/2gqIGK3JlQP5kYvrKfvmGCBI4UFFB4GS09MVDXXsl1uNCXKCo5V+AvHsqt35BXy" crossorigin="anonymous" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 128 128%27%3E%3Crect width=%27128%27 height=%27128%27 rx=%2728%27 fill=%27%23182735%27/%3E%3Ccircle cx=%2796%27 cy=%2732%27 r=%2746%27 fill=%27%23ea4335%27 opacity=%27.55%27/%3E%3Ctext x=%2750%25%27 y=%2758%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2750%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27800%27%3ER%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="./assets/fonts/manrope-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/manrope-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/montserrat-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/montserrat-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./assets/css/styles.css" />
-  <script src="https://unpkg.com/@knadh/oat@0.5.1/oat.min.js" integrity="sha384-8HmcVM0x1xxqp24p+SnO9TxUAaj2avZd6KxKrGwEq0Dqb9tJiabfApY1DFvQVeu8" crossorigin="anonymous" defer></script>
-  <script>window.__BUILD_TIME__ = '2026-04-08T00:00:00Z';</script>
 </head>
 <body>
-  <header class="app-header">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">R</div>
-      <span><strong>robots</strong>.txt</span>
-    </div>
-    <nav class="header-nav">
-      <menu class="buttons" id="langSwitch" role="group" aria-label="Переключение языка" data-i18n-aria="langSwitch">
-        <li><button type="button" id="langRu" class="small" aria-pressed="true">RU</button></li>
-        <li><button type="button" id="langEn" class="small outline" aria-pressed="false">EN</button></li>
-      </menu>
-      <button type="button" id="themeToggle" class="small outline" aria-label="Переключить тему" data-i18n-aria="themeToggle">&#9790;</button>
-    </nav>
-  </header>
-  <section class="hero">
-    <div class="container">
-      <span class="badge" data-i18n="badgeFree">Бесплатно</span>
-      <h1 data-i18n="heroTitle">Создайте идеальный robots.txt для WordPress</h1>
-      <p data-i18n="heroSub">Умный генератор с поддержкой Google, Yandex, Bing и AI-краулеров. Выберите нужные параметры и получите готовый файл за секунды.</p>
-    </div>
-  </section>
-  <main>
-    <div class="container">
-      <div class="row">
-        <div class="col-7">
-          <article class="card">
-            <header>
-              <h2 data-i18n="sectionSetup">Настройки</h2>
-              <small data-i18n="appSubtitle">Соберите корректный robots.txt за минуты</small>
-            </header>
-            <form id="generatorForm" novalidate>
-              <label data-field>
-                <span data-i18n="labelSiteUrl">Адрес сайта (https://example.com)</span>
-                <input id="siteUrl" name="siteUrl" type="url" inputmode="url" placeholder="https://example.com" required aria-describedby="siteUrlHint" />
-                <small data-hint data-i18n="hintSiteUrl" id="siteUrlHint">Введите HTTPS-адрес, нужен для Host/Yandex и Sitemap</small>
-              </label>
-              <fieldset class="hstack" id="engines">
-                <legend data-i18n="labelEngines">Целевые поисковые системы</legend>
-                <label><input type="checkbox" value="all" checked /> <span data-i18n="engineAll">Все</span></label>
-                <label><input type="checkbox" value="Googlebot" /> Google</label>
-                <label><input type="checkbox" value="Bingbot" /> Bing</label>
-                <label><input type="checkbox" value="Yandex" /> Yandex</label>
-                <label><input type="checkbox" value="DuckDuckBot" /> DuckDuckGo</label>
-                <label><input type="checkbox" value="Baiduspider" /> Baidu</label>
-              </fieldset>
-              <div data-field>
-                <label for="security" data-i18n="labelSecurity">Уровень безопасности</label>
-                <select id="security" name="security">
-                  <option value="low" data-i18n="secLow">Низкий (минимальные запреты)</option>
-                  <option value="rec" selected data-i18n="secRec">Рекомендуется (баланс индекс/безопасность)</option>
-                  <option value="high" data-i18n="secHigh">Высокий (строже; риск пропуска ресурсов)</option>
-                </select>
-                <small data-hint data-i18n="hintSecurity">Строже правила могут помешать индексации ресурсов темы/плагинов</small>
-              </div>
-              <fieldset class="hstack" id="plugins">
-                <legend data-i18n="labelPlugins">Плагины WordPress</legend>
-                <label><input type="checkbox" value="woocommerce" /> WooCommerce</label>
-                <label><input type="checkbox" value="edd" /> Easy Digital Downloads</label>
-                <label><input type="checkbox" value="wpml" /> WPML</label>
-                <label><input type="checkbox" value="wpforms" /> WPForms</label>
-                <label><input type="checkbox" value="buddypress" /> BuddyPress</label>
-              </fieldset>
-              <label>
-                <input type="checkbox" role="switch" id="addSitemap" checked />
-                <span data-i18n="labelSitemap">Добавить Sitemap</span>
-              </label>
-              <div data-field>
-                <input id="sitemapUrl" type="url" inputmode="url" placeholder="https://example.com/sitemap.xml" aria-label="Sitemap URL" aria-describedby="sitemapHint" data-i18n-aria="labelSitemapUrl" />
-                <small data-hint data-i18n="hintSitemap" id="sitemapHint">Если используете Yoast/RankMath - обычно sitemap_index.xml</small>
-              </div>
-              <details>
-                <summary data-i18n="labelAdvanced">Дополнительно</summary>
-                <label>
-                  <input type="checkbox" role="switch" id="useYandexHost" />
-                  <span data-i18n="optYandexHost">Директива Host для Yandex</span>
-                </label>
-                <label data-field>
-                  <span data-i18n="optCrawlDelay">Crawl-delay (Bing/Yandex)</span>
-                  <input type="number" id="crawlDelay" min="1" max="20" step="1" placeholder="5" style="max-width:120px" />
-                </label>
-                <label>
-                  <input type="checkbox" role="switch" id="yandexClean" />
-                  <span data-i18n="optYandexClean">Yandex Clean-param (utm_* и др.)</span>
-                </label>
-                <label>
-                  <input type="checkbox" role="switch" id="blockAi" aria-describedby="hintAiBlockText" />
-                  <span data-i18n="labelAiBlock">Блокировать AI-краулеры</span>
-                </label>
-                <small data-hint data-i18n="hintAiBlock" id="hintAiBlockText">GPTBot, ClaudeBot, CCBot и другие AI-боты</small>
-              </details>
-              <menu class="buttons" style="margin-top:1.25rem">
-                <li><button type="submit" id="btnGenerate" data-i18n="btnGenerate">Сгенерировать</button></li>
-                <li><button type="button" id="btnReset" class="outline" data-i18n="btnReset">Сброс</button></li>
-              </menu>
-            </form>
-          </article>
+  <a class="skip-link" href="#generator" data-i18n="skipToGenerator">Перейти к генератору</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://globus.studio/" aria-label="GLOBUS.studio">
+        <span class="brand-word">GLOBUS<span class="brand-dot">.</span>studio</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-product">robots.txt</span>
+      </a>
+
+      <div class="header-actions">
+        <span class="status-client">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="statusClient">Без трекинга</span>
+        </span>
+
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Переключение языка" data-i18n-aria="langSwitch">
+          <button type="button" id="langRu" aria-pressed="true">RU</button>
+          <button type="button" id="langEn" class="outline" aria-pressed="false">EN</button>
         </div>
-        <div class="col-5">
-          <div class="output-sticky">
-            <article class="card output-card" id="output">
-              <header>
-                <h2 data-i18n="sectionOutput">Результат</h2>
-                <menu class="buttons">
-                  <li><button type="button" id="btnCopy" class="small outline" data-i18n="btnCopy" disabled>Копировать</button></li>
-                  <li><button type="button" id="btnDownload" class="small" data-i18n="btnDownload" disabled>Скачать</button></li>
-                </menu>
-              </header>
-              <div class="output-wrap">
-                <pre tabindex="0"><code id="robotsPreview" aria-live="polite"></code></pre>
-              </div>
-              <small class="line-count" id="lineCount"></small>
-            </article>
-            <div role="note" data-i18n="disclaimer">Важно: чрезмерные ограничения могут ухудшить индексацию. Проверяйте правила в Google Search Console и Яндекс.Вебмастер.</div>
-          </div>
-        </div>
+
+        <button type="button" id="themeToggle" class="icon-button" aria-label="Переключить тему" aria-pressed="false" data-i18n-aria="themeToggle">&#9790;</button>
+
+        <a class="btn btn-outline-light btn-header" href="https://globus.studio/contact-us-to-develop-agency-solutions/" target="_blank" rel="noopener">
+          <span data-i18n="orderDev">Заказать разработку</span>
+        </a>
       </div>
     </div>
+  </header>
+
+  <main id="content">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">robots.txt для WordPress</span>
+          </p>
+
+          <h1 class="hero-title" data-i18n="heroTitle">Создайте идеальный robots.txt для WordPress</h1>
+          <p class="hero-lede" data-i18n="heroSub">Умный генератор с поддержкой Google, Yandex, Bing и AI-краулеров. Выберите нужные параметры и получите готовый файл за секунды.</p>
+
+          <ul class="hero-usps">
+            <li class="usp">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.6 3 8.3 7 10 4-1.7 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="uspHttps">HTTPS-валидация</span>
+            </li>
+            <li class="usp">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <span data-i18n="uspClientSide">100% в браузере</span>
+            </li>
+            <li class="usp">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+              <span data-i18n="uspWordPress">WordPress-правила</span>
+            </li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#generator">
+              <span data-i18n="btnStart">Собрать robots.txt</span>
+            </a>
+            <a class="btn btn-outline-light" href="#seoContent">
+              <span data-i18n="btnLearn">Как это работает</span>
+            </a>
+          </div>
+
+          <p class="hero-note" data-i18n="badgeFree">Бесплатно</p>
+        </div>
+
+        <aside class="hero-panel" aria-hidden="true">
+          <div class="panel-top">
+            <span class="traffic"><i></i><i></i><i></i></span>
+            <span class="panel-host">/robots.txt</span>
+            <span class="panel-live"><i></i>live</span>
+          </div>
+          <pre class="hero-code"><code><span class="hc-comment"># WordPress baseline</span>
+<span class="hc-dir">User-agent:</span> <span class="hc-val">*</span>
+<span class="hc-dir">Disallow:</span> <span class="hc-val">/wp-admin/</span>
+<span class="hc-allow">Allow:</span> <span class="hc-val">/wp-admin/admin-ajax.php</span>
+<span class="hc-dir">Disallow:</span> <span class="hc-val">/wp-login.php</span>
+<span class="hc-dir">Disallow:</span> <span class="hc-val">/?s=</span>
+
+<span class="hc-comment"># Yandex</span>
+<span class="hc-dir">Clean-param:</span> <span class="hc-val">utm_source&amp;utm_medium</span>
+
+<span class="hc-sitemap">Sitemap:</span> <span class="hc-val">https://example.com/sitemap_index.xml</span></code></pre>
+          <div class="panel-foot">
+            <span>3 levels</span>
+            <span>5 plugins</span>
+            <span>AI-ready</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="workspace" id="generator">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-dark">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="sectionSetup">Настройки</span>
+          </p>
+          <h2 class="section-title" data-i18n="setupTitle">Настройте под свой сайт</h2>
+          <p class="section-intro" data-i18n="setupIntro">Все параметры сохраняются локально. Результат обновляется сразу и готов к загрузке на сервер.</p>
+        </div>
+
+        <div class="workspace-grid">
+          <article class="panel form-panel">
+            <form id="generatorForm" novalidate>
+              <div class="form-block" data-field>
+                <div class="block-head">
+                  <span class="block-num">01</span>
+                  <label class="block-title" for="siteUrl" data-i18n="labelSiteUrl">Адрес сайта (https://example.com)</label>
+                </div>
+                <input class="input" id="siteUrl" name="siteUrl" type="url" inputmode="url" placeholder="https://example.com" required aria-describedby="siteUrlHint" />
+                <small class="hint" id="siteUrlHint" data-i18n="hintSiteUrl">Введите HTTPS-адрес, нужен для Host/Yandex и Sitemap</small>
+              </div>
+
+              <div class="form-block">
+                <span class="field-label" id="enginesLabel" data-i18n="labelEngines">Целевые поисковые системы</span>
+                <div class="chips" id="engines" role="group" aria-labelledby="enginesLabel">
+                  <label class="chip"><input type="checkbox" value="all" checked /> <span data-i18n="engineAll">Все</span></label>
+                  <label class="chip"><input type="checkbox" value="Googlebot" /> <span>Google</span></label>
+                  <label class="chip"><input type="checkbox" value="Bingbot" /> <span>Bing</span></label>
+                  <label class="chip"><input type="checkbox" value="Yandex" /> <span>Yandex</span></label>
+                  <label class="chip"><input type="checkbox" value="DuckDuckBot" /> <span>DuckDuckGo</span></label>
+                  <label class="chip"><input type="checkbox" value="Baiduspider" /> <span>Baidu</span></label>
+                </div>
+              </div>
+
+              <div class="form-block">
+                <label class="field-label" for="security" data-i18n="labelSecurity">Уровень безопасности</label>
+                <div class="select-wrap">
+                  <select class="input" id="security" name="security">
+                    <option value="low" data-i18n="secLow">Низкий — минимум запретов</option>
+                    <option value="rec" selected data-i18n="secRec">Рекомендуется — баланс</option>
+                    <option value="high" data-i18n="secHigh">Высокий — строже</option>
+                  </select>
+                </div>
+                <small class="hint" data-i18n="hintSecurity">Строже правила могут помешать индексации ресурсов темы/плагинов</small>
+              </div>
+
+              <div class="form-block">
+                <span class="field-label" id="pluginsLabel" data-i18n="labelPlugins">Плагины WordPress</span>
+                <div class="chips" id="plugins" role="group" aria-labelledby="pluginsLabel">
+                  <label class="chip"><input type="checkbox" value="woocommerce" /> <span>WooCommerce</span></label>
+                  <label class="chip"><input type="checkbox" value="edd" /> <span>Easy Digital Downloads</span></label>
+                  <label class="chip"><input type="checkbox" value="wpml" /> <span>WPML</span></label>
+                  <label class="chip"><input type="checkbox" value="wpforms" /> <span>WPForms</span></label>
+                  <label class="chip"><input type="checkbox" value="buddypress" /> <span>BuddyPress</span></label>
+                </div>
+              </div>
+
+              <div class="form-block form-block--switch">
+                <label class="switch-row" for="addSitemap">
+                  <input type="checkbox" role="switch" id="addSitemap" checked />
+                  <span class="switch-ui" aria-hidden="true"></span>
+                  <span class="switch-title" data-i18n="labelSitemap">Добавить Sitemap</span>
+                </label>
+
+                <div class="field" data-field>
+                  <input class="input" id="sitemapUrl" type="url" inputmode="url" placeholder="https://example.com/sitemap.xml" aria-label="Sitemap URL" aria-describedby="sitemapHint" data-i18n-aria="labelSitemapUrl" />
+                  <small class="hint" id="sitemapHint" data-i18n="hintSitemap">Если используете Yoast/RankMath - обычно sitemap_index.xml</small>
+                </div>
+              </div>
+
+              <details class="advanced">
+                <summary><span data-i18n="labelAdvanced">Дополнительно</span></summary>
+                <div class="advanced-body">
+                  <label class="switch-row" for="useYandexHost">
+                    <input type="checkbox" role="switch" id="useYandexHost" />
+                    <span class="switch-ui" aria-hidden="true"></span>
+                    <span class="switch-title" data-i18n="optYandexHost">Директива Host для Yandex</span>
+                  </label>
+
+                  <div class="field field--compact">
+                    <label class="field-label" for="crawlDelay" data-i18n="optCrawlDelay">Crawl-delay (Bing/Yandex)</label>
+                    <input class="input input-compact" type="number" id="crawlDelay" min="1" max="20" step="1" placeholder="5" aria-describedby="crawlDelayHint" />
+                    <small class="hint" id="crawlDelayHint" data-i18n="hintCrawlDelay">От 1 до 20 секунд. Влияет только на Bing и Yandex.</small>
+                  </div>
+
+                  <label class="switch-row" for="yandexClean">
+                    <input type="checkbox" role="switch" id="yandexClean" />
+                    <span class="switch-ui" aria-hidden="true"></span>
+                    <span class="switch-title" data-i18n="optYandexClean">Yandex Clean-param (utm_* и др.)</span>
+                  </label>
+
+                  <label class="switch-row" for="blockAi">
+                    <input type="checkbox" role="switch" id="blockAi" aria-describedby="hintAiBlockText" />
+                    <span class="switch-ui" aria-hidden="true"></span>
+                    <span class="switch-title" data-i18n="labelAiBlock">Блокировать AI-краулеры</span>
+                  </label>
+                  <small class="hint hint--indent" id="hintAiBlockText" data-i18n="hintAiBlock">GPTBot, ClaudeBot, CCBot и другие AI-боты</small>
+                </div>
+              </details>
+
+              <div class="form-actions">
+                <button type="submit" id="btnGenerate" class="btn btn-primary btn-generate" data-i18n="btnGenerate">Сгенерировать</button>
+                <button type="button" id="btnReset" class="btn btn-ghost" data-i18n="btnReset">Сброс</button>
+              </div>
+            </form>
+          </article>
+
+          <aside class="panel output-panel" id="output">
+            <div class="output-head">
+              <div class="output-title">
+                <span class="traffic traffic--dark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="output-filename">robots.txt</span>
+              </div>
+              <div class="output-actions">
+                <button type="button" id="btnCopy" class="btn btn-dark btn-sm" data-i18n="btnCopy" disabled>Копировать</button>
+                <button type="button" id="btnDownload" class="btn btn-primary btn-sm" data-i18n="btnDownload" disabled>Скачать</button>
+              </div>
+            </div>
+
+            <div class="output-wrap">
+              <pre tabindex="0"><code id="robotsPreview" aria-live="polite"></code><span class="preview-empty" aria-hidden="true" data-i18n="previewEmpty">Введите адрес сайта — здесь появится robots.txt</span></pre>
+            </div>
+
+            <div class="output-foot">
+              <small class="line-count" id="lineCount"></small>
+              <span class="output-note" data-i18n="outputNote">Обновляется автоматически</span>
+            </div>
+
+            <div class="note" role="note" data-i18n="disclaimer">Важно: чрезмерные ограничения могут ухудшить индексацию. Проверяйте правила в Google Search Console и Яндекс.Вебмастер.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section class="seo-section" id="seoContent">
       <div class="container">
-        <h2 data-i18n="seoHeading">Как составить идеальный robots.txt для WordPress</h2>
-        <p data-i18n="seoIntro">Правильный robots.txt помогает поисковым системам эффективнее обходить сайт, экономить краулинговый бюджет и избегать индексации служебных страниц. Ниже - практические советы и частые вопросы.</p>
-        <div class="row seo-grid">
-          <div class="col-6">
+        <div class="section-heading section-heading--center">
+          <p class="eyebrow eyebrow-dark">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="seoKicker">Практический гид</span>
+          </p>
+          <h2 class="section-title" data-i18n="seoHeading">Как составить идеальный robots.txt для WordPress</h2>
+          <p class="section-intro" data-i18n="seoIntro">Правильный robots.txt помогает поисковым системам эффективнее обходить сайт, экономить краулинговый бюджет и избегать индексации служебных страниц. Ниже - практические советы и частые вопросы.</p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="info-num">01</span>
             <h3 data-i18n="seoBest">Лучшие практики</h3>
-            <ul>
-              <li data-i18n="seoBest1">Не закрывайте CSS/JS ассеты темы и плагинов - иначе ухудшится рендеринг и оценка качества страниц.</li>
-              <li data-i18n="seoBest2">Закрывайте административные и персональные разделы (wp-admin, корзина/checkout), чтобы не засорять индекс.</li>
-              <li data-i18n="seoBest3">Добавляйте корректный Sitemap для быстрой переиндексации и обнаружения новых страниц.</li>
-              <li data-i18n="seoBest4">Используйте умеренный уровень ограничений и проверяйте файл в Search Console/Вебмастере.</li>
+            <ul class="practice-list">
+              <li><span data-i18n="seoBest1">Не закрывайте CSS/JS ассеты темы и плагинов - иначе ухудшится рендеринг и оценка качества страниц.</span></li>
+              <li><span data-i18n="seoBest2">Закрывайте административные и персональные разделы (wp-admin, корзина/checkout), чтобы не засорять индекс.</span></li>
+              <li><span data-i18n="seoBest3">Добавляйте корректный Sitemap для быстрой переиндексации и обнаружения новых страниц.</span></li>
+              <li><span data-i18n="seoBest4">Используйте умеренный уровень ограничений («Рекомендуется») и проверяйте файл в Search Console/Вебмастере.</span></li>
             </ul>
-          </div>
-          <div class="col-6">
+          </article>
+
+          <article class="info-card faq-card">
+            <span class="info-num">02</span>
             <h3 data-i18n="faqHeading">FAQ</h3>
             <details open>
               <summary data-i18n="faqQ1">Нужно ли добавлять директиву Host для Яндекса?</summary>
@@ -184,23 +314,41 @@
               <summary data-i18n="faqQ6">Что будет, если удалить robots.txt?</summary>
               <p data-i18n="faqA6">Без robots.txt поисковые системы будут обходить все доступные страницы, включая служебные. Это может засорить индекс техническими страницами.</p>
             </details>
-          </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
-  <footer class="app-footer">
-    <p>
-      <span data-i18n="devBy">Разработчик</span> <a href="https://globus.studio" target="_blank" rel="noopener">GLOBUS.studio</a>
-      · <a href="https://globus.studio/" target="_blank" rel="noopener" data-i18n="orderDev">Заказать разработку</a>
-      · <a href="https://t.me/GLOBUSstudio" target="_blank" rel="noopener">Telegram</a>
-    </p>
-    <small id="buildInfo"></small>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="https://globus.studio/" aria-label="GLOBUS.studio">
+          <span class="brand-word">GLOBUS<span class="brand-dot">.</span>studio</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-product">robots.txt</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">Бесплатный генератор robots.txt для WordPress. Работает полностью в браузере.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://globus.studio/" target="_blank" rel="noopener">GLOBUS.studio</a>
+        <a href="https://globus.studio/contact-us-to-develop-agency-solutions/" target="_blank" rel="noopener" data-i18n="orderDev">Заказать разработку</a>
+        <a href="https://t.me/GLOBUSstudio" target="_blank" rel="noopener">Telegram</a>
+      </nav>
+
+      <div class="footer-meta">
+        <span>&copy; 2026 GLOBUS.studio</span>
+        <small id="buildInfo"></small>
+      </div>
+    </div>
   </footer>
+
+  <script src="./assets/js/build.js"></script>
   <script src="./assets/js/core.js"></script>
   <script src="./assets/js/app.js"></script>
   <noscript>
-    <p style="text-align:center;padding:2em">Для работы генератора необходим JavaScript. Пожалуйста, включите его в настройках браузера.</p>
+    <p class="noscript">Для работы генератора необходим JavaScript. JavaScript is required to use the generator.</p>
   </noscript>
 </body>
 </html>

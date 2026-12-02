@@ -657,51 +657,12 @@ test('build info falls back to dev when no build timestamp is provided', functio
   assert.equal($(win, '#buildInfo').textContent, 'Build: dev');
 });
 
-test('toast prefers the oat component', function () {
+test('toast renders a status message and removes itself', function () {
   const { win, app } = boot();
-  const calls = [];
-  win.ot = {
-    toast: function () {
-      calls.push(Array.from(arguments));
-    }
-  };
 
   app.toast('hello');
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0][0], 'hello');
-});
-
-test('toast supports an error variant in both renderers', function () {
-  const { win, app } = boot();
-  const calls = [];
-  win.ot = {
-    toast: function () {
-      calls.push(Array.from(arguments));
-    }
-  };
-
-  app.toast('bad', 'error');
-  assert.equal(calls[0][2].variant, 'error');
-
-  win.ot = undefined;
-  app.toast('bad', 'error');
   const element = win.document.querySelector('[role="status"]');
-  assert.equal(element.textContent, 'bad');
-  assert.notEqual(element.style.background, '');
-  flush(win);
-});
-
-test('toast falls back when oat throws and removes itself', function () {
-  const { win, app } = boot();
-  win.ot = {
-    toast: function () {
-      throw new Error('broken');
-    }
-  };
-
-  app.toast('fallback');
-  const element = win.document.querySelector('[role="status"]');
-  assert.equal(element.textContent, 'fallback');
+  assert.equal(element.textContent, 'hello');
   assert.equal(win.__pendingTimers() > 0, true);
 
   flush(win);
@@ -709,10 +670,19 @@ test('toast falls back when oat throws and removes itself', function () {
   assert.equal(win.document.querySelector('[role="status"]'), null);
 });
 
+test('toast supports an error variant', function () {
+  const { win, app } = boot();
+
+  app.toast('bad', 'error');
+  const element = win.document.querySelector('[role="status"]');
+  assert.equal(element.textContent, 'bad');
+  assert.notEqual(element.style.background, '');
+  flush(win);
+});
+
 test('toast falls back to setTimeout when requestAnimationFrame is missing', function () {
   const { win, app } = boot();
   win.requestAnimationFrame = undefined;
-  win.ot = undefined;
 
   app.toast('no raf');
   const element = win.document.querySelector('[role="status"]');
