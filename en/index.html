@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en" data-page-lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182735">
+  <title>robots.txt Generator for WordPress - online tool | GLOBUS.studio</title>
+  <meta name="description" content="Smart robots.txt generator for WordPress: Google, Yandex, Bing. Security levels, sitemap, plugin-aware. Fast and free.">
+  <meta name="author" content="GLOBUS.studio">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GLOBUS.studio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:title" content="robots.txt Generator for WordPress - GLOBUS.studio">
+  <meta property="og:description" content="Smart robots.txt generator for WordPress: Google, Yandex, Bing. Security levels, sitemap, plugin-aware. Fast and free.">
+  <meta property="og:url" content="https://robots.globus.studio/en/" id="ogUrl">
+  <meta property="og:image" content="https://robots.globus.studio/assets/img/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="robots.txt generator for WordPress by GLOBUS.studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="robots.txt Generator for WordPress">
+  <meta name="twitter:description" content="Smart robots.txt generator for WordPress: Google, Yandex, Bing. Security levels, sitemap, plugin-aware. Fast and free.">
+  <meta name="twitter:image" content="https://robots.globus.studio/assets/img/og-en.png">
+  <meta name="twitter:image:alt" content="robots.txt generator for WordPress by GLOBUS.studio">
+  <link rel="canonical" href="https://robots.globus.studio/en/" id="canonicalLink">
+  <link rel="alternate" href="https://robots.globus.studio/ru/" hreflang="ru" id="altRu">
+  <link rel="alternate" href="https://robots.globus.studio/en/" hreflang="en" id="altEn">
+  <link rel="alternate" href="https://robots.globus.studio/en/" hreflang="x-default" id="altDefault">
+  <script type="application/ld+json" id="ldJson">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"robots.txt Generator for WordPress","applicationCategory":"DeveloperApplication","operatingSystem":"Web","url":"https://robots.globus.studio/en/","isAccessibleForFree":true,"featureList":["WordPress rules","Yandex directives","AI crawler blocking","Sitemap","Plugin presets"],"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"author":{"@type":"Organization","name":"GLOBUS.studio","url":"https://globus.studio"},"inLanguage":"en"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I add Yandex Host?","acceptedAnswer":{"@type":"Answer","text":"Host helps specify the main mirror. Add it when using Yandex and you have www/non-www mirrors."}},{"@type":"Question","name":"Can I block /wp-content/ and /wp-includes/?","acceptedAnswer":{"@type":"Answer","text":"Not recommended - they contain required CSS/JS. Strict blocking harms indexing."}},{"@type":"Question","name":"What is Crawl-delay and when to use it?","acceptedAnswer":{"@type":"Answer","text":"It slows crawl rate for specific bots (e.g., Bing/Yandex). Use if crawling overloads your server."}},{"@type":"Question","name":"How to verify robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Use the robots.txt tester in Google Search Console or Yandex.Webmaster. You can also open yoursite.com/robots.txt directly in a browser."}},{"@type":"Question","name":"Why block AI crawlers?","acceptedAnswer":{"@type":"Answer","text":"AI bots (GPTBot, ClaudeBot, CCBot) download content to train models. Blocking them protects copyrights and reduces server load."}},{"@type":"Question","name":"What happens if I delete robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Without robots.txt, search engines will crawl all accessible pages, including utility ones. This can clutter the index with technical pages."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GLOBUS.studio","item":"https://globus.studio"},{"@type":"ListItem","position":2,"name":"robots.txt Generator for WordPress","item":"https://robots.globus.studio/en/"}]},{"@type":"WebSite","@id":"https://robots.globus.studio/#website","url":"https://robots.globus.studio/","name":"robots.txt Generator for WordPress","inLanguage":"en"}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 128 128%27%3E%3Crect width=%27128%27 height=%27128%27 rx=%2728%27 fill=%27%23182735%27/%3E%3Ccircle cx=%2796%27 cy=%2732%27 r=%2746%27 fill=%27%23ea4335%27 opacity=%27.55%27/%3E%3Ctext x=%2750%25%27 y=%2758%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2750%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27800%27%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#generator" data-i18n="skipToGenerator">Skip to the generator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://globus.studio/" aria-label="GLOBUS.studio">
+        <span class="brand-word">GLOBUS<span class="brand-dot">.</span>studio</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-product">robots.txt</span>
+      </a>
+
+      <div class="header-actions">
+        <span class="status-client">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="statusClient">No tracking</span>
+        </span>
+
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language switch" data-i18n-aria="langSwitch">
+          <button type="button" id="langRu" aria-pressed="false" class="outline">RU</button>
+          <button type="button" id="langEn" class="" aria-pressed="true">EN</button>
+        </div>
+
+        <button type="button" id="themeToggle" class="icon-button" aria-label="Toggle theme" aria-pressed="false" data-i18n-aria="themeToggle">☾</button>
+
+        <a class="btn btn-outline-light btn-header" href="https://globus.studio/contact-us-to-develop-agency-solutions/" target="_blank" rel="noopener">
+          <span data-i18n="orderDev">Hire us</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">robots.txt for WordPress</span>
+          </p>
+
+          <h1 class="hero-title" data-i18n="heroTitle">Build the perfect robots.txt for WordPress</h1>
+          <p class="hero-lede" data-i18n="heroSub">Smart generator supporting Google, Yandex, Bing, and AI crawlers. Configure your settings and get a ready file in seconds.</p>
+
+          <ul class="hero-usps">
+            <li class="usp">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.6 3 8.3 7 10 4-1.7 7-5.4 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              <span data-i18n="uspHttps">HTTPS validation</span>
+            </li>
+            <li class="usp">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+              <span data-i18n="uspClientSide">100% client-side</span>
+            </li>
+            <li class="usp">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"></path><circle cx="18" cy="12" r="2"></circle><circle cx="14" cy="17" r="2"></circle></svg>
+              <span data-i18n="uspWordPress">WordPress-aware</span>
+            </li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#generator">
+              <span data-i18n="btnStart">Build robots.txt</span>
+            </a>
+            <a class="btn btn-outline-light" href="#seoContent">
+              <span data-i18n="btnLearn">How it works</span>
+            </a>
+          </div>
+
+          <p class="hero-note" data-i18n="badgeFree">Free</p>
+        </div>
+
+        <aside class="hero-panel" aria-hidden="true">
+          <div class="panel-top">
+            <span class="traffic"><i></i><i></i><i></i></span>
+            <span class="panel-host">/robots.txt</span>
+            <span class="panel-live"><i></i>live</span>
+          </div>
+          <pre class="hero-code"><code><span class="hc-comment"># WordPress baseline</span>
+<span class="hc-dir">User-agent:</span> <span class="hc-val">*</span>
+<span class="hc-dir">Disallow:</span> <span class="hc-val">/wp-admin/</span>
+<span class="hc-allow">Allow:</span> <span class="hc-val">/wp-admin/admin-ajax.php</span>
+<span class="hc-dir">Disallow:</span> <span class="hc-val">/wp-login.php</span>
+<span class="hc-dir">Disallow:</span> <span class="hc-val">/?s=</span>
+
+<span class="hc-comment"># Yandex</span>
+<span class="hc-dir">Clean-param:</span> <span class="hc-val">utm_source&amp;utm_medium</span>
+
+<span class="hc-sitemap">Sitemap:</span> <span class="hc-val">https://example.com/sitemap_index.xml</span></code></pre>
+          <div class="panel-foot">
+            <span>3 levels</span>
+            <span>5 plugins</span>
+            <span>AI-ready</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="workspace" id="generator">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-dark">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="sectionSetup">Setup</span>
+          </p>
+          <h2 class="section-title" data-i18n="setupTitle">Configure it for your site</h2>
+          <p class="section-intro" data-i18n="setupIntro">Every setting is saved locally. The result updates instantly and is ready to upload.</p>
+        </div>
+
+        <div class="workspace-grid">
+          <article class="panel form-panel">
+            <form id="generatorForm" novalidate="">
+              <div class="form-block" data-field="">
+                <div class="block-head">
+                  <span class="block-num">01</span>
+                  <label class="block-title" for="siteUrl" data-i18n="labelSiteUrl">Site URL (https://example.com)</label>
+                </div>
+                <input class="input" id="siteUrl" name="siteUrl" type="url" inputmode="url" placeholder="https://example.com" required="" aria-describedby="siteUrlHint">
+                <small class="hint" id="siteUrlHint" data-i18n="hintSiteUrl">Enter HTTPS site URL. Used for Host and Sitemap</small>
+              </div>
+
+              <div class="form-block">
+                <span class="field-label" id="enginesLabel" data-i18n="labelEngines">Target search engines</span>
+                <div class="chips" id="engines" role="group" aria-labelledby="enginesLabel">
+                  <label class="chip"><input type="checkbox" value="all" checked=""> <span data-i18n="engineAll">All</span></label>
+                  <label class="chip"><input type="checkbox" value="Googlebot"> <span>Google</span></label>
+                  <label class="chip"><input type="checkbox" value="Bingbot"> <span>Bing</span></label>
+                  <label class="chip"><input type="checkbox" value="Yandex"> <span>Yandex</span></label>
+                  <label class="chip"><input type="checkbox" value="DuckDuckBot"> <span>DuckDuckGo</span></label>
+                  <label class="chip"><input type="checkbox" value="Baiduspider"> <span>Baidu</span></label>
+                </div>
+              </div>
+
+              <div class="form-block">
+                <label class="field-label" for="security" data-i18n="labelSecurity">Security level</label>
+                <div class="select-wrap">
+                  <select class="input" id="security" name="security">
+                    <option value="low" data-i18n="secLow">Low — minimal blocks</option>
+                    <option value="rec" selected="" data-i18n="secRec">Recommended — balanced</option>
+                    <option value="high" data-i18n="secHigh">High — stricter</option>
+                  </select>
+                </div>
+                <small class="hint" data-i18n="hintSecurity">Stricter rules can hurt indexing of theme/plugin assets</small>
+              </div>
+
+              <div class="form-block">
+                <span class="field-label" id="pluginsLabel" data-i18n="labelPlugins">WordPress plugins</span>
+                <div class="chips" id="plugins" role="group" aria-labelledby="pluginsLabel">
+                  <label class="chip"><input type="checkbox" value="woocommerce"> <span>WooCommerce</span></label>
+                  <label class="chip"><input type="checkbox" value="edd"> <span>Easy Digital Downloads</span></label>
+                  <label class="chip"><input type="checkbox" value="wpml"> <span>WPML</span></label>
+                  <label class="chip"><input type="checkbox" value="wpforms"> <span>WPForms</span></label>
+                  <label class="chip"><input type="checkbox" value="buddypress"> <span>BuddyPress</span></label>
+                </div>
+              </div>
+
+              <div class="form-block form-block--switch">
+                <label class="switch-row" for="addSitemap">
+                  <input type="checkbox" role="switch" id="addSitemap" checked="">
+                  <span class="switch-ui" aria-hidden="true"></span>
+                  <span class="switch-title" data-i18n="labelSitemap">Add Sitemap</span>
+                </label>
+
+                <div class="field" data-field="">
+                  <input class="input" id="sitemapUrl" type="url" inputmode="url" placeholder="https://example.com/sitemap.xml" aria-label="Sitemap URL" aria-describedby="sitemapHint" data-i18n-aria="labelSitemapUrl">
+                  <small class="hint" id="sitemapHint" data-i18n="hintSitemap">For Yoast/RankMath it is usually sitemap_index.xml</small>
+                </div>
+              </div>
+
+              <details class="advanced">
+                <summary><span data-i18n="labelAdvanced">Advanced</span></summary>
+                <div class="advanced-body">
+                  <label class="switch-row" for="useYandexHost">
+                    <input type="checkbox" role="switch" id="useYandexHost">
+                    <span class="switch-ui" aria-hidden="true"></span>
+                    <span class="switch-title" data-i18n="optYandexHost">Yandex Host directive</span>
+                  </label>
+
+                  <div class="field field--compact">
+                    <label class="field-label" for="crawlDelay" data-i18n="optCrawlDelay">Crawl-delay (Bing/Yandex)</label>
+                    <input class="input input-compact" type="number" id="crawlDelay" min="1" max="20" step="1" placeholder="5" aria-describedby="crawlDelayHint">
+                    <small class="hint" id="crawlDelayHint" data-i18n="hintCrawlDelay">1 to 20 seconds. Affects Bing and Yandex only.</small>
+                  </div>
+
+                  <label class="switch-row" for="yandexClean">
+                    <input type="checkbox" role="switch" id="yandexClean">
+                    <span class="switch-ui" aria-hidden="true"></span>
+                    <span class="switch-title" data-i18n="optYandexClean">Yandex Clean-param (utm_* etc.)</span>
+                  </label>
+
+                  <label class="switch-row" for="blockAi">
+                    <input type="checkbox" role="switch" id="blockAi" aria-describedby="hintAiBlockText">
+                    <span class="switch-ui" aria-hidden="true"></span>
+                    <span class="switch-title" data-i18n="labelAiBlock">Block AI crawlers</span>
+                  </label>
+                  <small class="hint hint--indent" id="hintAiBlockText" data-i18n="hintAiBlock">GPTBot, ClaudeBot, CCBot and other AI bots</small>
+                </div>
+              </details>
+
+              <div class="form-actions">
+                <button type="submit" id="btnGenerate" class="btn btn-primary btn-generate" data-i18n="btnGenerate">Generate</button>
+                <button type="button" id="btnReset" class="btn btn-ghost" data-i18n="btnReset">Reset</button>
+              </div>
+            </form>
+          </article>
+
+          <aside class="panel output-panel" id="output">
+            <div class="output-head">
+              <div class="output-title">
+                <span class="traffic traffic--dark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="output-filename">robots.txt</span>
+              </div>
+              <div class="output-actions">
+                <button type="button" id="btnCopy" class="btn btn-dark btn-sm" data-i18n="btnCopy" disabled="">Copy</button>
+                <button type="button" id="btnDownload" class="btn btn-primary btn-sm" data-i18n="btnDownload" disabled="">Download</button>
+              </div>
+            </div>
+
+            <div class="output-wrap">
+              <pre tabindex="0"><code id="robotsPreview" aria-live="polite"></code><span class="preview-empty" aria-hidden="true" data-i18n="previewEmpty">Enter your site URL — your robots.txt will appear here</span></pre>
+            </div>
+
+            <div class="output-foot">
+              <small class="line-count" id="lineCount"></small>
+              <span class="output-note" data-i18n="outputNote">Updates automatically</span>
+            </div>
+
+            <div class="note" role="note" data-i18n="disclaimer">Note: overly strict rules can harm indexing. Validate in Search Console and Yandex.Webmaster.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-section" id="seoContent">
+      <div class="container">
+        <div class="section-heading section-heading--center">
+          <p class="eyebrow eyebrow-dark">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="seoKicker">Practical guide</span>
+          </p>
+          <h2 class="section-title" data-i18n="seoHeading">How to craft a perfect robots.txt for WordPress</h2>
+          <p class="section-intro" data-i18n="seoIntro">A proper robots.txt guides crawlers, saves crawl budget, and avoids indexing utility pages. Below are practical tips and FAQs.</p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="info-num">01</span>
+            <h3 data-i18n="seoBest">Best practices</h3>
+            <ul class="practice-list">
+              <li><span data-i18n="seoBest1">Do not block theme/plugin CSS/JS assets - this degrades rendering and quality signals.</span></li>
+              <li><span data-i18n="seoBest2">Block administrative and personal areas (wp-admin, cart/checkout) to keep the index clean.</span></li>
+              <li><span data-i18n="seoBest3">Add a correct Sitemap to speed up reindexing and discovery.</span></li>
+              <li><span data-i18n="seoBest4">Use a balanced restrictions level (Recommended) and verify in Search Console.</span></li>
+            </ul>
+          </article>
+
+          <article class="info-card faq-card">
+            <span class="info-num">02</span>
+            <h3 data-i18n="faqHeading">FAQ</h3>
+            <details open="">
+              <summary data-i18n="faqQ1">Should I add Yandex Host?</summary>
+              <p data-i18n="faqA1">Host helps specify the main mirror. Add it when using Yandex and you have www/non-www mirrors.</p>
+            </details>
+            <details>
+              <summary data-i18n="faqQ2">Can I block /wp-content/ and /wp-includes/?</summary>
+              <p data-i18n="faqA2">Not recommended - they contain required CSS/JS. Strict blocking harms indexing.</p>
+            </details>
+            <details>
+              <summary data-i18n="faqQ3">What is Crawl-delay and when to use it?</summary>
+              <p data-i18n="faqA3">It slows crawl rate for specific bots (e.g., Bing/Yandex). Use if crawling overloads your server.</p>
+            </details>
+            <details>
+              <summary data-i18n="faqQ4">How to verify robots.txt?</summary>
+              <p data-i18n="faqA4">Use the robots.txt tester in Google Search Console or Yandex.Webmaster. You can also open yoursite.com/robots.txt directly in a browser.</p>
+            </details>
+            <details>
+              <summary data-i18n="faqQ5">Why block AI crawlers?</summary>
+              <p data-i18n="faqA5">AI bots (GPTBot, ClaudeBot, CCBot) download content to train models. Blocking them protects copyrights and reduces server load.</p>
+            </details>
+            <details>
+              <summary data-i18n="faqQ6">What happens if I delete robots.txt?</summary>
+              <p data-i18n="faqA6">Without robots.txt, search engines will crawl all accessible pages, including utility ones. This can clutter the index with technical pages.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="https://globus.studio/" aria-label="GLOBUS.studio">
+          <span class="brand-word">GLOBUS<span class="brand-dot">.</span>studio</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-product">robots.txt</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">Free robots.txt generator for WordPress. Runs entirely in your browser.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://globus.studio/" target="_blank" rel="noopener">GLOBUS.studio</a>
+        <a href="https://globus.studio/contact-us-to-develop-agency-solutions/" target="_blank" rel="noopener" data-i18n="orderDev">Hire us</a>
+        <a href="https://t.me/GLOBUSstudio" target="_blank" rel="noopener">Telegram</a>
+      </nav>
+
+      <div class="footer-meta">
+        <span>© 2026 GLOBUS.studio</span>
+        <small id="buildInfo">Build: 2026-12-03T00:00:00Z</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/build.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <noscript>
+    <p class="noscript">Для работы генератора необходим JavaScript. JavaScript is required to use the generator.</p>
+  </noscript>
+
+
+
+</body></html>

@@ -57,14 +57,16 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 | JS | Vanilla - zero runtime dependencies; pure `core.js` + DOM `app.js` |
 | CSS | Hand-written responsive CSS, custom properties, light/dark themes |
 | Fonts | Manrope + Montserrat, embedded as data URIs (SIL OFL), `file://`-compatible |
-| Build | None - static HTML, works from `file://` or any HTTP server |
+| Build | None at runtime; `npm run build` pre-renders `/ru/` and `/en/` |
 | Tests | Node.js test runner + jsdom (dev-only), 100% JS coverage |
 | Security | Strict CSP, no third-party runtime requests, HTML escaping in preview |
 
 ## Project Structure
 
 ```
-├── index.html              # Single-page app
+├── index.html              # Root app (language auto-detect / redirect state)
+├── ru/index.html           # Pre-rendered Russian page for SEO
+├── en/index.html           # Pre-rendered English page for SEO
 ├── robots.txt              # Crawl rules + sitemap reference
 ├── sitemap.xml             # Sitemap with RU/EN hreflang
 ├── assets/
@@ -80,10 +82,12 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 │       ├── core.js         # Pure generation/validation logic (no DOM)
 │       └── app.js          # UI: i18n, state, events, clipboard, download
 ├── scripts/
-│   └── build-fonts.js      # Regenerates fonts.css from assets/fonts
+│   ├── build-fonts.js      # Regenerates fonts.css from assets/fonts
+│   └── build-pages.js      # Pre-renders /ru/ and /en/ + sitemap.xml
 ├── tests/
 │   ├── core.test.js        # Unit tests for pure logic
 │   ├── app.test.js         # DOM integration tests (jsdom)
+│   ├── pages.test.js       # Checks pre-rendered SEO pages
 │   └── helpers.js          # Test environment + fake timers
 ├── package.json            # Dev dependencies and test scripts
 └── README.md
@@ -99,6 +103,13 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 6. Copy or download the generated `robots.txt`
 
 The generator runs **entirely in the browser**. No data is sent anywhere. Form state is saved to `localStorage` for convenience.
+
+The root page auto-detects the browser language. For search engines and social crawlers, `/ru/` and `/en/` are pre-rendered with translated content, localized title/description/OG/JSON-LD and static canonical/hreflang. Regenerate them after editing the template or translations:
+
+```bash
+npm run build        # fonts + static pages + sitemap
+npm run build:pages  # only /ru/, /en/ and sitemap.xml
+```
 
 ## Security Levels Explained
 

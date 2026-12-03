@@ -242,21 +242,36 @@
       input.closest('[data-field]').setAttribute('data-field', invalid ? 'error' : '');
     }
 
-    function languageUrl(lang) {
+    function siteRootUrl() {
       const url = new win.URL(win.location.href);
       url.hash = '';
-      url.searchParams.delete('lang');
-      url.searchParams.set('lang', lang);
+      url.search = '';
+      let path = url.pathname;
+      path = path.replace(/\/(?:ru|en)\/(?:index\.html)?$/, '/');
+      path = path.replace(/\/index\.html$/, '/');
+      if (!path.endsWith('/')) path = path.replace(/[^/]*$/, '');
+      url.pathname = path;
       return url.toString();
     }
 
-    function ogImageUrl(lang, pageUrl) {
-      return new win.URL('assets/img/og-' + lang + '.png', pageUrl).toString();
+    function languageUrl(lang) {
+      if (win.location.protocol === 'file:') {
+        const url = new win.URL(win.location.href);
+        url.hash = '';
+        url.searchParams.set('lang', lang);
+        return url.toString();
+      }
+      return new win.URL(lang + '/', siteRootUrl()).toString();
     }
 
-    function renderJsonLd(lang) {
+    function ogImageUrl(lang) {
+      return new win.URL('assets/img/og-' + lang + '.png', siteRootUrl()).toString();
+    }
+
+    function renderJsonLd(lang, pageUrl) {
       const dict = i18n[lang];
-      const currentUrl = languageUrl(lang);
+      const currentUrl = pageUrl || languageUrl(lang);
+      const siteRoot = siteRootUrl();
       const faqs = [
         { q: dict.faqQ1, a: dict.faqA1 },
         { q: dict.faqQ2, a: dict.faqA2 },
@@ -300,8 +315,8 @@
           },
           {
             '@type': 'WebSite',
-            '@id': win.location.origin + '/#website',
-            url: win.location.origin + '/',
+            '@id': siteRoot + '#website',
+            url: siteRoot,
             name: dict.appTitle,
             inLanguage: lang
           }
@@ -359,7 +374,7 @@
       const ruUrl = languageUrl('ru');
       const enUrl = languageUrl('en');
       const selfUrl = lang === 'ru' ? ruUrl : enUrl;
-      const ogImage = ogImageUrl(lang, selfUrl);
+      const ogImage = ogImageUrl(lang);
       $$('meta[property="og:image"]').forEach(function (element) {
         element.setAttribute('content', ogImage);
       });
@@ -401,7 +416,7 @@
       langEn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
       langEn.classList.toggle('outline', lang !== 'en');
 
-      renderJsonLd(lang);
+      renderJsonLd(lang, selfUrl);
       const preview = $('#robotsPreview');
       updateOutputState(preview.getAttribute('data-plain') !== null);
 
@@ -828,7 +843,8 @@
       initEvents();
 
       const params = new win.URLSearchParams(win.location.search);
-      state.lang = Core.detectLang(params, readStorage('lang'), win.navigator.language);
+      const pageLang = Core.normalizeLang(document.documentElement.getAttribute('data-page-lang'));
+      state.lang = pageLang || Core.detectLang(params, readStorage('lang'), win.navigator.language);
       initTheme();
       setLang(state.lang, { persist: false });
       restore();

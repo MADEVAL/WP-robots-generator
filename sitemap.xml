@@ -2,12 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://robots.globus.studio/</loc>
+    <loc>https://robots.globus.studio/ru/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://robots.globus.studio/?lang=ru" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://robots.globus.studio/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://robots.globus.studio/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://robots.globus.studio/ru/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://robots.globus.studio/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robots.globus.studio/en/" />
+  </url>
+  <url>
+    <loc>https://robots.globus.studio/en/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://robots.globus.studio/ru/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://robots.globus.studio/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robots.globus.studio/en/" />
   </url>
 </urlset>

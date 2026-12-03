@@ -76,21 +76,50 @@ test('init honors ?lang=ru and updates SEO/i18n metadata', function () {
   assert.equal($(win, '#sitemapUrl').getAttribute('aria-label'), 'Адрес Sitemap');
   assert.equal($(win, '#langRu').getAttribute('aria-pressed'), 'true');
   assert.equal($(win, '#langEn').getAttribute('aria-pressed'), 'false');
-  assert.ok($(win, '#canonicalLink').getAttribute('href').endsWith('/?lang=ru'));
-  assert.ok($(win, '#altEn').getAttribute('href').endsWith('/?lang=en'));
+  assert.ok($(win, '#canonicalLink').getAttribute('href').endsWith('/ru/'));
+  assert.ok($(win, '#altRu').getAttribute('href').endsWith('/ru/'));
+  assert.ok($(win, '#altEn').getAttribute('href').endsWith('/en/'));
   assert.equal($(win, '#ogUrl').getAttribute('content'), $(win, '#canonicalLink').getAttribute('href'));
   assert.ok($(win, 'meta[property="og:image"]').getAttribute('content').endsWith('/assets/img/og-ru.png'));
   assert.equal($(win, 'meta[property="og:locale"]').getAttribute('content'), 'ru_RU');
   assert.equal($(win, 'meta[property="og:locale:alternate"]').getAttribute('content'), 'en_US');
   assert.equal($(win, 'meta[property="og:image:alt"]').getAttribute('content'), 'Генератор robots.txt для WordPress от GLOBUS.studio');
   assert.equal($(win, 'meta[name="twitter:image"]').getAttribute('content'), $(win, 'meta[property="og:image"]').getAttribute('content'));
-  assert.ok($(win, '#altDefault').getAttribute('href').endsWith('/?lang=en'));
+  assert.ok($(win, '#altDefault').getAttribute('href').endsWith('/en/'));
 
   const ld = JSON.parse($(win, '#ldJson').textContent);
   assert.equal(ld['@graph'][0].inLanguage, 'ru');
   assert.ok(ld['@graph'][1].mainEntity[0].name.includes('Host'));
 
   assert.equal(win.document.querySelectorAll('#ldJson').length, 1);
+});
+
+test('language paths work without a trailing slash', function () {
+  const { win } = boot({
+    url: 'https://example.com/en',
+    beforeApp: function (win) {
+      win.document.documentElement.setAttribute('data-page-lang', 'en');
+    }
+  });
+  assert.ok($(win, '#canonicalLink').getAttribute('href').endsWith('/en/'));
+  assert.ok($(win, 'meta[property="og:image"]').getAttribute('content').endsWith('/assets/img/og-en.png'));
+});
+
+test('a static page language wins over URL, storage and browser language', function () {
+  const { win, app } = boot({
+    url: 'https://example.com/en/?lang=ru',
+    language: 'ru-RU',
+    beforeInit: function (win) {
+      win.localStorage.setItem('lang', 'ru');
+    },
+    beforeApp: function (win) {
+      win.document.documentElement.setAttribute('data-page-lang', 'en');
+    }
+  });
+
+  assert.equal(app.state.lang, 'en');
+  assert.equal(win.document.documentElement.lang, 'en');
+  assert.ok($(win, '#canonicalLink').getAttribute('href').endsWith('/en/'));
 });
 
 test('init uses stored language before the browser language', function () {
@@ -360,6 +389,7 @@ test('language and theme buttons switch UI state', function () {
   assert.equal(app.state.lang, 'en');
   assert.equal(win.localStorage.getItem('lang'), 'en');
   assert.match($(win, '#lineCount').textContent, /^Lines: \d+$/);
+  assert.ok($(win, '#canonicalLink').getAttribute('href').endsWith('/en/'));
   assert.ok($(win, 'meta[property="og:image"]').getAttribute('content').endsWith('/assets/img/og-en.png'));
   assert.equal($(win, 'meta[property="og:locale"]').getAttribute('content'), 'en_US');
   assert.equal($(win, 'meta[property="og:locale:alternate"]').getAttribute('content'), 'ru_RU');
