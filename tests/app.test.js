@@ -81,8 +81,10 @@ test('init honors ?lang=ru and updates SEO/i18n metadata', function () {
   assert.equal($(win, '#ogUrl').getAttribute('content'), $(win, '#canonicalLink').getAttribute('href'));
   assert.ok($(win, 'meta[property="og:image"]').getAttribute('content').endsWith('/assets/img/og-ru.png'));
   assert.equal($(win, 'meta[property="og:locale"]').getAttribute('content'), 'ru_RU');
+  assert.equal($(win, 'meta[property="og:locale:alternate"]').getAttribute('content'), 'en_US');
   assert.equal($(win, 'meta[property="og:image:alt"]').getAttribute('content'), 'Генератор robots.txt для WordPress от GLOBUS.studio');
   assert.equal($(win, 'meta[name="twitter:image"]').getAttribute('content'), $(win, 'meta[property="og:image"]').getAttribute('content'));
+  assert.ok($(win, '#altDefault').getAttribute('href').endsWith('/?lang=en'));
 
   const ld = JSON.parse($(win, '#ldJson').textContent);
   assert.equal(ld['@graph'][0].inLanguage, 'ru');
@@ -360,6 +362,7 @@ test('language and theme buttons switch UI state', function () {
   assert.match($(win, '#lineCount').textContent, /^Lines: \d+$/);
   assert.ok($(win, 'meta[property="og:image"]').getAttribute('content').endsWith('/assets/img/og-en.png'));
   assert.equal($(win, 'meta[property="og:locale"]').getAttribute('content'), 'en_US');
+  assert.equal($(win, 'meta[property="og:locale:alternate"]').getAttribute('content'), 'ru_RU');
   assert.equal($(win, 'meta[property="og:image:alt"]').getAttribute('content'), 'robots.txt generator for WordPress by GLOBUS.studio');
   assert.equal($(win, 'meta[name="twitter:image:alt"]').getAttribute('content'), 'robots.txt generator for WordPress by GLOBUS.studio');
 
@@ -390,6 +393,17 @@ test('setLang validates the input and tolerates forbidden history updates', func
     app.setLang('en');
   });
   assert.equal(app.state.lang, 'en');
+});
+
+test('renderJsonLd creates the JSON-LD element when it is missing', function () {
+  const { win, app } = boot();
+  $(win, '#ldJson').remove();
+
+  app.renderJsonLd('en');
+  const element = $(win, '#ldJson');
+  assert.ok(element);
+  assert.equal(element.type, 'application/ld+json');
+  assert.equal(JSON.parse(element.textContent)['@graph'][0].inLanguage, 'en');
 });
 
 test('setLang falls back to English when the current state is corrupt', function () {

@@ -275,6 +275,8 @@
             applicationCategory: 'DeveloperApplication',
             operatingSystem: 'Web',
             url: currentUrl,
+            isAccessibleForFree: true,
+            featureList: ['WordPress rules', 'Yandex directives', 'AI crawler blocking', 'Sitemap', 'Plugin presets'],
             offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
             author: { '@type': 'Organization', name: 'GLOBUS.studio', url: 'https://globus.studio' },
             inLanguage: lang
@@ -295,6 +297,13 @@
               { '@type': 'ListItem', position: 1, name: 'GLOBUS.studio', item: 'https://globus.studio' },
               { '@type': 'ListItem', position: 2, name: dict.appTitle, item: currentUrl }
             ]
+          },
+          {
+            '@type': 'WebSite',
+            '@id': win.location.origin + '/#website',
+            url: win.location.origin + '/',
+            name: dict.appTitle,
+            inLanguage: lang
           }
         ]
       };
@@ -359,6 +368,9 @@
       });
       $$('meta[property="og:locale"]').forEach(function (element) {
         element.setAttribute('content', dict.ogLocale);
+      });
+      $$('meta[property="og:locale:alternate"]').forEach(function (element) {
+        element.setAttribute('content', lang === 'ru' ? 'en_US' : 'ru_RU');
       });
       $$('meta[name="twitter:image"]').forEach(function (element) {
         element.setAttribute('content', ogImage);

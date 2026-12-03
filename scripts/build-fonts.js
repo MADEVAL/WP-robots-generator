@@ -43,7 +43,7 @@ const blocks = faces.map(function (face) {
     '  font-family: "' + family + '";',
     '  font-style: normal;',
     '  font-weight: ' + weight + ';',
-    '  font-display: swap;',
+    '  font-display: optional;',
     '  src: url("data:font/woff2;base64,' + base64 + '") format("woff2");',
     '  unicode-range: ' + unicodeRange + ';',
     '}'
@@ -60,3 +60,4 @@ const css = [
 
 fs.writeFileSync(output, css, 'utf8');
 console.log('Wrote ' + output + ' (' + Buffer.byteLength(css) + ' bytes)');
+

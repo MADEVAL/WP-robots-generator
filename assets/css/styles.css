@@ -21,7 +21,9 @@
 
   --accent: #ea4335;
   --accent-dark: #c9352a;
+  --accent-darker: #a92a21;
   --accent-light: #ff7a6e;
+  --accent-text: #b3261e;
   --accent-soft: rgba(234, 67, 53, 0.1);
 
   --border: #dde1e6;
@@ -30,7 +32,7 @@
 
   --hero-ink: #eaeaea;
   --hero-muted: rgba(234, 234, 234, 0.64);
-  --hero-faint: rgba(234, 234, 234, 0.4);
+  --hero-faint: rgba(234, 234, 234, 0.55);
   --hero-border: rgba(234, 234, 234, 0.14);
 
   --code-bg: #0b141d;
@@ -65,6 +67,7 @@
   --border: rgba(234, 234, 234, 0.14);
   --border-strong: rgba(234, 234, 234, 0.24);
   --accent-soft: rgba(234, 67, 53, 0.16);
+  --accent-text: #ff9a90;
   --hero-bg: #0f1a24;
   --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.24);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.42);
@@ -157,7 +160,7 @@ ul {
   padding: 10px 16px;
   border-radius: var(--radius-xs);
   background: #fff;
-  color: var(--accent);
+  color: #b3261e;
   font-size: 12px;
   font-weight: 600;
   box-shadow: var(--shadow-lg);
@@ -210,14 +213,14 @@ ul {
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
   color: #fff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
+  background: var(--accent-darker);
+  border-color: var(--accent-darker);
 }
 
 .btn-outline-light {
@@ -361,7 +364,7 @@ ul {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--hero-muted);
+  color: rgba(255, 255, 255, 0.84);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -743,7 +746,7 @@ ul {
   height: 22px;
   border-radius: 50%;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -885,8 +888,8 @@ ul {
 }
 
 .chip:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
   color: #fff;
 }
 
@@ -939,8 +942,8 @@ ul {
 }
 
 .switch-row input:checked + .switch-ui {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
 }
 
 .switch-row input:checked + .switch-ui::after {
@@ -995,7 +998,7 @@ ul {
 
 .advanced summary::after {
   content: "+";
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 18px;
   font-weight: 400;
   line-height: 1;
@@ -1087,7 +1090,7 @@ ul {
   align-items: center;
   justify-content: center;
   padding: 32px;
-  color: rgba(234, 234, 234, 0.34);
+  color: rgba(234, 234, 234, 0.62);
   font-family: var(--font-text);
   font-size: 12px;
   line-height: 1.6;
@@ -1139,13 +1142,13 @@ ul {
 }
 
 .line-count {
-  color: rgba(234, 234, 234, 0.5);
+  color: rgba(234, 234, 234, 0.62);
   font-size: 10.5px;
   letter-spacing: 0.04em;
 }
 
 .output-note {
-  color: rgba(234, 234, 234, 0.42);
+  color: rgba(234, 234, 234, 0.62);
   font-size: 10.5px;
   letter-spacing: 0.04em;
 }
@@ -1156,7 +1159,7 @@ ul {
   border: 1px solid rgba(234, 67, 53, 0.3);
   border-radius: var(--radius-xs);
   background: rgba(234, 67, 53, 0.12);
-  color: rgba(234, 234, 234, 0.78);
+  color: rgba(234, 234, 234, 0.86);
   font-size: 11px;
   line-height: 1.55;
 }
@@ -1206,7 +1209,7 @@ ul {
   padding: 0 8px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1246,7 +1249,7 @@ ul {
   margin-top: 1px;
   border-radius: 50%;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 10px;
   font-weight: 700;
 }
@@ -1281,7 +1284,7 @@ ul {
 .faq-card summary::after {
   content: "+";
   flex: 0 0 auto;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 17px;
   font-weight: 400;
   line-height: 1;
@@ -1346,7 +1349,7 @@ ul {
   align-items: flex-end;
   gap: 4px;
   justify-self: end;
-  color: rgba(234, 234, 234, 0.42);
+  color: rgba(234, 234, 234, 0.62);
   font-size: 10.5px;
 }
 

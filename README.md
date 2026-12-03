@@ -44,6 +44,8 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 - `?lang=ru` / `?lang=en` URL parameter support
 - Proper `hreflang`, `canonical`, Open Graph, Twitter Card meta
 - Localized social preview images for Russian and English
+- Static `robots.txt` and `sitemap.xml` with RU/EN alternates
+- Static JSON-LD (WebSite, SoftwareApplication, BreadcrumbList) plus runtime FAQPage
 - JSON-LD structured data: `SoftwareApplication`, `FAQPage`, `BreadcrumbList`
 - Content Security Policy via meta tag
 
@@ -63,6 +65,8 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 
 ```
 ├── index.html              # Single-page app
+├── robots.txt              # Crawl rules + sitemap reference
+├── sitemap.xml             # Sitemap with RU/EN hreflang
 ├── assets/
 │   ├── css/
 │   │   ├── fonts.css       # Generated @font-face data URIs (file:// safe)
