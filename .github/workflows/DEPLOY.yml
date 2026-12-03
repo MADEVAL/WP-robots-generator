@@ -28,48 +28,6 @@ jobs:
           echo "${{ secrets.GSS }}" > "$HOME/.ssh/key"
           chmod 600 "$HOME/.ssh/key"
 
-      - name: Prepare target
-        env:
-          SSHPASS: ${{ secrets.GLOBUS_STUDIO_USER }}
-          DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET }}
-          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '3333' }}
-        run: |
-          set -eu
-          SSH_HOST="${DEPLOY_TARGET%%:*}"
-          TARGET_DIR="${DEPLOY_TARGET#*:}"
-
-          ssh_cmd() {
-            sshpass -e ssh -p "${DEPLOY_PORT:-3333}" -i "$HOME/.ssh/key" -o StrictHostKeyChecking=no "$SSH_HOST" "$@"
-          }
-
-          if ssh_cmd "test -w '$TARGET_DIR/assets'"; then
-            echo "Target is writable."
-            exit 0
-          fi
-
-          echo "Target is not writable, moving root-owned top-level directories aside..."
-          ssh_cmd "bash -s" <<REMOTE
-          set -eu
-          TARGET_DIR='$TARGET_DIR'
-          STAMP="\$(date -u +%Y%m%dT%H%M%SZ)"
-
-          rm -rf "\$TARGET_DIR"/.robots-deploy-backup-* 2>/dev/null || true
-
-          for entry in "\$TARGET_DIR"/* "\$TARGET_DIR"/.[!.]* "\$TARGET_DIR"/..?*; do
-            [ -e "\$entry" ] || continue
-            [ -d "\$entry" ] || continue
-            [ -w "\$entry" ] && continue
-
-            name="\$(basename "\$entry")"
-            dest="\$TARGET_DIR/.robots-deploy-old-\$STAMP-\$name"
-            echo "Moving \$name to \$dest"
-            mv "\$entry" "\$dest"
-            mkdir "\$entry"
-          done
-
-          test -w "\$TARGET_DIR/assets" || { echo "ERROR: assets is still not writable"; exit 1; }
-          REMOTE
-
       - name: Deploy
         env:
           SSHPASS: ${{ secrets.GLOBUS_STUDIO_USER }}
