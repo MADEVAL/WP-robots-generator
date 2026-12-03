@@ -82,6 +82,8 @@
         seoTitle: 'Генератор robots.txt для WordPress - онлайн инструмент | GLOBUS.studio',
         seoDesc: 'Умный генератор robots.txt для WordPress: Google, Yandex, Bing. Уровни безопасности, карта сайта, поддержка плагинов. Быстро и бесплатно.',
         seoKicker: 'Практический гид',
+        ogImageAlt: 'Генератор robots.txt для WordPress от GLOBUS.studio',
+        ogLocale: 'ru_RU',
         seoHeading: 'Как составить идеальный robots.txt для WordPress',
         seoIntro: 'Правильный robots.txt помогает поисковым системам эффективнее обходить сайт, экономить краулинговый бюджет и избегать индексации служебных страниц. Ниже - практические советы и частые вопросы.',
         seoBest: 'Лучшие практики',
@@ -159,6 +161,8 @@
         seoTitle: 'robots.txt Generator for WordPress - online tool | GLOBUS.studio',
         seoDesc: 'Smart robots.txt generator for WordPress: Google, Yandex, Bing. Security levels, sitemap, plugin-aware. Fast and free.',
         seoKicker: 'Practical guide',
+        ogImageAlt: 'robots.txt generator for WordPress by GLOBUS.studio',
+        ogLocale: 'en_US',
         seoHeading: 'How to craft a perfect robots.txt for WordPress',
         seoIntro: 'A proper robots.txt guides crawlers, saves crawl budget, and avoids indexing utility pages. Below are practical tips and FAQs.',
         seoBest: 'Best practices',
@@ -244,6 +248,10 @@
       url.searchParams.delete('lang');
       url.searchParams.set('lang', lang);
       return url.toString();
+    }
+
+    function ogImageUrl(lang, pageUrl) {
+      return new win.URL('assets/img/og-' + lang + '.png', pageUrl).toString();
     }
 
     function renderJsonLd(lang) {
@@ -342,6 +350,22 @@
       const ruUrl = languageUrl('ru');
       const enUrl = languageUrl('en');
       const selfUrl = lang === 'ru' ? ruUrl : enUrl;
+      const ogImage = ogImageUrl(lang, selfUrl);
+      $$('meta[property="og:image"]').forEach(function (element) {
+        element.setAttribute('content', ogImage);
+      });
+      $$('meta[property="og:image:alt"]').forEach(function (element) {
+        element.setAttribute('content', dict.ogImageAlt);
+      });
+      $$('meta[property="og:locale"]').forEach(function (element) {
+        element.setAttribute('content', dict.ogLocale);
+      });
+      $$('meta[name="twitter:image"]').forEach(function (element) {
+        element.setAttribute('content', ogImage);
+      });
+      $$('meta[name="twitter:image:alt"]').forEach(function (element) {
+        element.setAttribute('content', dict.ogImageAlt);
+      });
       $$('#canonicalLink').forEach(function (element) {
         element.setAttribute('href', selfUrl);
       });

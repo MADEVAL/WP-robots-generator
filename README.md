@@ -43,6 +43,7 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 - Full Russian and English UI with auto-detection via `navigator.language`
 - `?lang=ru` / `?lang=en` URL parameter support
 - Proper `hreflang`, `canonical`, Open Graph, Twitter Card meta
+- Localized social preview images for Russian and English
 - JSON-LD structured data: `SoftwareApplication`, `FAQPage`, `BreadcrumbList`
 - Content Security Policy via meta tag
 
@@ -68,7 +69,8 @@ Every WordPress site needs a `robots.txt`. Most online generators spit out a gen
 │   │   └── styles.css      # Design tokens, layout, components, themes
 │   ├── fonts/              # Manrope / Montserrat sources + OFL licenses
 │   ├── img/
-│   │   └── og.png          # 1200×630 social preview
+│   │   ├── og-ru.png       # 1200×630 Russian social preview
+│   │   └── og-en.png       # 1200×630 English social preview
 │   └── js/
 │       ├── build.js        # Build timestamp
 │       ├── core.js         # Pure generation/validation logic (no DOM)

@@ -79,6 +79,10 @@ test('init honors ?lang=ru and updates SEO/i18n metadata', function () {
   assert.ok($(win, '#canonicalLink').getAttribute('href').endsWith('/?lang=ru'));
   assert.ok($(win, '#altEn').getAttribute('href').endsWith('/?lang=en'));
   assert.equal($(win, '#ogUrl').getAttribute('content'), $(win, '#canonicalLink').getAttribute('href'));
+  assert.ok($(win, 'meta[property="og:image"]').getAttribute('content').endsWith('/assets/img/og-ru.png'));
+  assert.equal($(win, 'meta[property="og:locale"]').getAttribute('content'), 'ru_RU');
+  assert.equal($(win, 'meta[property="og:image:alt"]').getAttribute('content'), 'Генератор robots.txt для WordPress от GLOBUS.studio');
+  assert.equal($(win, 'meta[name="twitter:image"]').getAttribute('content'), $(win, 'meta[property="og:image"]').getAttribute('content'));
 
   const ld = JSON.parse($(win, '#ldJson').textContent);
   assert.equal(ld['@graph'][0].inLanguage, 'ru');
@@ -354,6 +358,10 @@ test('language and theme buttons switch UI state', function () {
   assert.equal(app.state.lang, 'en');
   assert.equal(win.localStorage.getItem('lang'), 'en');
   assert.match($(win, '#lineCount').textContent, /^Lines: \d+$/);
+  assert.ok($(win, 'meta[property="og:image"]').getAttribute('content').endsWith('/assets/img/og-en.png'));
+  assert.equal($(win, 'meta[property="og:locale"]').getAttribute('content'), 'en_US');
+  assert.equal($(win, 'meta[property="og:image:alt"]').getAttribute('content'), 'robots.txt generator for WordPress by GLOBUS.studio');
+  assert.equal($(win, 'meta[name="twitter:image:alt"]').getAttribute('content'), 'robots.txt generator for WordPress by GLOBUS.studio');
 
   const before = win.document.documentElement.getAttribute('data-theme');
   $(win, '#themeToggle').click();
