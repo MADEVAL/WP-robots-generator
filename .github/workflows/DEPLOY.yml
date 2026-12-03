@@ -1,0 +1,59 @@
+name: DEPLOY
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install sshpass
+        run: sudo apt-get install -y sshpass
+
+      - name: Configure SSH key
+        run: |
+          mkdir -p "$HOME/.ssh"
+          echo "${{ secrets.GSS }}" > "$HOME/.ssh/key"
+          chmod 600 "$HOME/.ssh/key"
+
+      - name: Deploy
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD_GS }}
+          DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '3333' }}
+        run: |
+          set -eu
+
+          if [ -z "${DEPLOY_TARGET:-}" ]; then
+            echo "Repository variable DEPLOY_TARGET is not set." >&2
+            echo "Set it to user@host:/path/to/site, e.g. user@example.com:/var/www/site" >&2
+            exit 1
+          fi
+
+          rsync \
+            --archive \
+            --compress \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='tests/' \
+            --exclude='scripts/' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='README.md' \
+            --exclude='LICENSE' \
+            --exclude='.gitignore' \
+            -e "sshpass -e ssh -p ${DEPLOY_PORT:-3333} -i $HOME/.ssh/key -o StrictHostKeyChecking=no" \
+            ./ "$DEPLOY_TARGET"
