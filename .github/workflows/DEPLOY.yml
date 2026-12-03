@@ -28,6 +28,26 @@ jobs:
           echo "${{ secrets.GSS }}" > "$HOME/.ssh/key"
           chmod 600 "$HOME/.ssh/key"
 
+      - name: Prepare target
+        env:
+          SSHPASS: ${{ secrets.GLOBUS_STUDIO_USER }}
+          DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '3333' }}
+        run: |
+          set -eu
+          SSH_HOST="${DEPLOY_TARGET%%:*}"
+          TARGET_DIR="${DEPLOY_TARGET#*:}"
+          sshpass -e ssh -p "${DEPLOY_PORT:-3333}" -i "$HOME/.ssh/key" -o StrictHostKeyChecking=no "$SSH_HOST" "
+            id
+            echo '--- before ---'
+            ls -ld '$TARGET_DIR' '$TARGET_DIR/assets' '$TARGET_DIR/assets/css' '$TARGET_DIR/ru' '$TARGET_DIR/en'
+            chmod -R u+rwX '$TARGET_DIR' 2>&1 || true
+            echo '--- after ---'
+            ls -ld '$TARGET_DIR' '$TARGET_DIR/assets' '$TARGET_DIR/assets/css' '$TARGET_DIR/ru' '$TARGET_DIR/en'
+            test -w '$TARGET_DIR/assets/css' && echo 'css writable' || echo 'css NOT writable'
+            sudo -n true 2>&1 && echo 'passwordless sudo OK' || echo 'passwordless sudo not available'
+          "
+
       - name: Deploy
         env:
           SSHPASS: ${{ secrets.GLOBUS_STUDIO_USER }}
