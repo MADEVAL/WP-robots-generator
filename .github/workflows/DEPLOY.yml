@@ -51,7 +51,15 @@ jobs:
           ssh_cmd "bash -s" <<REMOTE
           set -eu
           TARGET_DIR='$TARGET_DIR'
-          BACKUP_ROOT="\$HOME/robots-deploy-backup-\$(date -u +%Y%m%dT%H%M%SZ)"
+          PARENT_DIR="\$(dirname "\$TARGET_DIR")"
+          STAMP="\$(date -u +%Y%m%dT%H%M%SZ)"
+
+          if [ -w "\$PARENT_DIR" ]; then
+            BACKUP_ROOT="\$PARENT_DIR/.robots-deploy-backup-\$STAMP"
+          else
+            BACKUP_ROOT="\$TARGET_DIR/.robots-deploy-backup-\$STAMP"
+          fi
+
           mkdir -p "\$BACKUP_ROOT"
           for entry in "\$TARGET_DIR"/* "\$TARGET_DIR"/.[!.]* "\$TARGET_DIR"/..?*; do
             [ -e "\$entry" ] || continue
