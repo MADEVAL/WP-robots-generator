@@ -37,7 +37,6 @@ jobs:
           set -eu
           SSH_HOST="${DEPLOY_TARGET%%:*}"
           TARGET_DIR="${DEPLOY_TARGET#*:}"
-          SSH_USER="${SSH_HOST%%@*}"
 
           ssh_cmd() {
             sshpass -e ssh -p "${DEPLOY_PORT:-3333}" -i "$HOME/.ssh/key" -o StrictHostKeyChecking=no "$SSH_HOST" "$@"
@@ -48,9 +47,24 @@ jobs:
             exit 0
           fi
 
-          echo "Target is not writable, fixing ownership..."
-          printf '%s\n' "$SSHPASS" | ssh_cmd "sudo -S -p '' chown -R '$SSH_USER:$SSH_USER' '$TARGET_DIR'"
-          ssh_cmd "test -w '$TARGET_DIR/assets'"
+          echo "Target is not writable, replacing root-owned top-level directories..."
+          ssh_cmd "bash -s" <<REMOTE
+          set -eu
+          TARGET_DIR='$TARGET_DIR'
+          BACKUP_ROOT="\$HOME/robots-deploy-backup-\$(date -u +%Y%m%dT%H%M%SZ)"
+          mkdir -p "\$BACKUP_ROOT"
+          for entry in "\$TARGET_DIR"/* "\$TARGET_DIR"/.[!.]* "\$TARGET_DIR"/..?*; do
+            [ -e "\$entry" ] || continue
+            [ -d "\$entry" ] || continue
+            [ -w "\$entry" ] && continue
+            name="\$(basename "\$entry")"
+            echo "Moving \$name to \$BACKUP_ROOT"
+            mv "\$entry" "\$BACKUP_ROOT/\$name"
+            mkdir "\$entry"
+          done
+          echo "Backup directory: \$BACKUP_ROOT"
+          test -w "\$TARGET_DIR/assets" || { echo "ERROR: assets is still not writable"; exit 1; }
+          REMOTE
 
       - name: Deploy
         env:
