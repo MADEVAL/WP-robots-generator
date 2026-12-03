@@ -30,7 +30,7 @@ jobs:
 
       - name: Deploy
         env:
-          SSHPASS: ${{ secrets.SSH_PASSWORD_GS }}
+          SSHPASS: ${{ secrets.GLOBUS_STUDIO_USER }}
           DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET }}
           DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '3333' }}
         run: |
