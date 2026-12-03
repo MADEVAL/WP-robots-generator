@@ -51,16 +51,11 @@ jobs:
           ssh_cmd "bash -s" <<REMOTE
           set -eu
           TARGET_DIR='$TARGET_DIR'
-          PARENT_DIR="\$(dirname "\$TARGET_DIR")"
           STAMP="\$(date -u +%Y%m%dT%H%M%SZ)"
-
-          if [ -w "\$PARENT_DIR" ]; then
-            BACKUP_ROOT="\$PARENT_DIR/.robots-deploy-backup-\$STAMP"
-          else
-            BACKUP_ROOT="\$TARGET_DIR/.robots-deploy-backup-\$STAMP"
-          fi
+          BACKUP_ROOT="\$TARGET_DIR/.robots-deploy-backup-\$STAMP"
 
           mkdir -p "\$BACKUP_ROOT"
+          printf '<IfModule mod_authz_core.c>\\n  Require all denied\\n</IfModule>\\n<IfModule !mod_authz_core.c>\\n  Order allow,deny\\n  Deny from all\\n</IfModule>\\n' > "\$BACKUP_ROOT/.htaccess"
           for entry in "\$TARGET_DIR"/* "\$TARGET_DIR"/.[!.]* "\$TARGET_DIR"/..?*; do
             [ -e "\$entry" ] || continue
             [ -d "\$entry" ] || continue
