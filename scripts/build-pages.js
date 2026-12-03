@@ -68,7 +68,7 @@ function renderPage(lang) {
 }
 
 function writeSitemap() {
-  const lastmod = buildTime().slice(0, 10);
+  const lastmod = buildTime();
   const urls = ['ru', 'en'].map(function (lang) {
     return [
       '  <url>',

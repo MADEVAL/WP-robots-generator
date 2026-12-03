@@ -111,6 +111,17 @@ npm run build        # fonts + static pages + sitemap
 npm run build:pages  # only /ru/, /en/ and sitemap.xml
 ```
 
+### Google re-crawl
+
+Google no longer supports the old sitemap ping endpoint. To request a re-scan:
+
+1. Deploy the current build.
+2. Open **Google Search Console → Sitemaps**.
+3. Submit `https://robots.globus.studio/sitemap.xml`.
+4. Use **URL Inspection → Request indexing** for `https://robots.globus.studio/ru/` and `https://robots.globus.studio/en/`.
+
+The sitemap uses full ISO `lastmod` timestamps, so Search Console sees fresh versions after every `npm run build:pages`.
+
 ## Security Levels Explained
 
 | Level | What it blocks |
