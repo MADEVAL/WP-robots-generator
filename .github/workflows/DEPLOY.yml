@@ -28,6 +28,37 @@ jobs:
           echo "${{ secrets.GSS }}" > "$HOME/.ssh/key"
           chmod 600 "$HOME/.ssh/key"
 
+      - name: Inspect target
+        env:
+          SSHPASS: ${{ secrets.GLOBUS_STUDIO_USER }}
+          DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '3333' }}
+        run: |
+          set -eu
+          SSH_HOST="${DEPLOY_TARGET%%:*}"
+          TARGET_DIR="${DEPLOY_TARGET#*:}"
+          sshpass -e ssh -p "${DEPLOY_PORT:-3333}" -i "$HOME/.ssh/key" -o StrictHostKeyChecking=no "$SSH_HOST" "
+            id
+            df -T '$TARGET_DIR' 2>&1 || true
+            echo '--- listing ---'
+            ls -la '$TARGET_DIR' 2>&1 | head -40
+            echo '--- stat ---'
+            stat -c '%d %a %A %U:%G %n' '$TARGET_DIR' '$TARGET_DIR/assets' '$TARGET_DIR/assets/css' 2>&1
+            echo '--- attrs ---'
+            lsattr -d '$TARGET_DIR' '$TARGET_DIR/assets' 2>&1 || true
+            echo '--- acl ---'
+            getfacl -p '$TARGET_DIR' '$TARGET_DIR/assets' 2>&1 | head -60 || true
+            echo '--- user-owned rename test ---'
+            mkdir '$TARGET_DIR/.rename-test' && mv '$TARGET_DIR/.rename-test' '$TARGET_DIR/.rename-test2' && rmdir '$TARGET_DIR/.rename-test2' && echo 'user-owned rename OK' || echo 'user-owned rename FAILED'
+            echo '--- root-owned rename test ---'
+            if mv '$TARGET_DIR/assets' '$TARGET_DIR/.assets-test' 2>&1; then
+              echo 'root-owned rename OK'
+              mv '$TARGET_DIR/.assets-test' '$TARGET_DIR/assets'
+            else
+              echo 'root-owned rename FAILED'
+            fi
+          "
+
       - name: Prepare target
         env:
           SSHPASS: ${{ secrets.GLOBUS_STUDIO_USER }}
