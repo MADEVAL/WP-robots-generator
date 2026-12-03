@@ -51,9 +51,9 @@ jobs:
           ssh_cmd "bash -s" <<REMOTE
           set -eu
           TARGET_DIR='$TARGET_DIR'
-          PARENT_DIR="\$(dirname "\$TARGET_DIR")"
           STAMP="\$(date -u +%Y%m%dT%H%M%SZ)"
-          TARGET_DEV="\$(stat -c %d "\$TARGET_DIR")"
+
+          rm -rf "\$TARGET_DIR"/.robots-deploy-backup-* 2>/dev/null || true
 
           for entry in "\$TARGET_DIR"/* "\$TARGET_DIR"/.[!.]* "\$TARGET_DIR"/..?*; do
             [ -e "\$entry" ] || continue
@@ -61,14 +61,7 @@ jobs:
             [ -w "\$entry" ] && continue
 
             name="\$(basename "\$entry")"
-            if [ -w "\$HOME" ] && [ "\$(stat -c %d "\$HOME")" = "\$TARGET_DEV" ]; then
-              dest="\$HOME/.robots-deploy-old-\$STAMP-\$name"
-            elif [ -w "\$PARENT_DIR" ] && [ "\$(stat -c %d "\$PARENT_DIR")" = "\$TARGET_DEV" ]; then
-              dest="\$PARENT_DIR/.robots-deploy-old-\$STAMP-\$name"
-            else
-              dest="\$TARGET_DIR/.robots-deploy-old-\$STAMP-\$name"
-            fi
-
+            dest="\$TARGET_DIR/.robots-deploy-old-\$STAMP-\$name"
             echo "Moving \$name to \$dest"
             mv "\$entry" "\$dest"
             mkdir "\$entry"
